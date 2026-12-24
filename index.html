@@ -68,7 +68,7 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--mu);font:11px Figtr
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var SB_URL='https://taodngppsvtwznyjkrua.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhb2RuZ3Bwc3Z0d3pueWprcnVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NjgzODcsImV4cCI6MjExMzI0NDM4N30.JlKAu77zwHimq3VwsdYmUlHTTBiLd380V47XHe572Fw';
-var uid=v=>v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';   // a User ID becomes a private login name; no real email is used
+var uid=v=>{v=v.trim().toLowerCase();return v.includes('@')?v:v.replace(/[^a-z0-9._-]/g,'')+'@example.com'};   // a plain User ID becomes a private login name; a full email is used as typed
 var sb=supabase.createClient(SB_URL,SB_KEY),D=null,F={p:0,ch:'',ca:'',m:0},DAYS=[30,90,0];
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],CC=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 var $=i=>document.getElementById(i),cr=v=>{var a=Math.abs(v||0);return '₹'+(a>=1e7?(v/1e7).toFixed(2)+' Cr':a>=1e5?(v/1e5).toFixed(2)+' L':Math.round(v||0).toLocaleString('en-IN'))},rs=v=>'₹'+Math.round(v||0).toLocaleString('en-IN'),n=v=>Math.round(v||0).toLocaleString('en-IN');
