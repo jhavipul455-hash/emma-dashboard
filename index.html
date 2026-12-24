@@ -50,7 +50,7 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--mu);font:11px Figtr
 <body>
 <main id="login" hidden>
   <h1>Emma Sleep sales</h1><div class="mu">Sign in to view the dashboard</div>
-  <form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><div id="lerr" role="alert"></div><button class="btn p" type="submit">Sign in</button></form>
+  <form id="lf"><input id="em" type="text" placeholder="User ID" autocomplete="username" autocapitalize="none" spellcheck="false" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><div id="lerr" role="alert"></div><button class="btn p" type="submit">Sign in</button></form>
 </main>
 <main id="app" hidden>
 <header>
@@ -68,6 +68,7 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--mu);font:11px Figtr
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var SB_URL='https://taodngppsvtwznyjkrua.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhb2RuZ3Bwc3Z0d3pueWprcnVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NjgzODcsImV4cCI6MjExMzI0NDM4N30.JlKAu77zwHimq3VwsdYmUlHTTBiLd380V47XHe572Fw';
+var uid=v=>v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';   // a User ID becomes a private login name; no real email is used
 var sb=supabase.createClient(SB_URL,SB_KEY),D=null,F={p:0,ch:'',ca:'',m:0},DAYS=[30,90,0];
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],CC=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 var $=i=>document.getElementById(i),cr=v=>{var a=Math.abs(v||0);return '₹'+(a>=1e7?(v/1e7).toFixed(2)+' Cr':a>=1e5?(v/1e5).toFixed(2)+' L':Math.round(v||0).toLocaleString('en-IN'))},rs=v=>'₹'+Math.round(v||0).toLocaleString('en-IN'),n=v=>Math.round(v||0).toLocaleString('en-IN');
@@ -109,7 +110,7 @@ async function load(){$('st').textContent='Loading…';var r=await sb.rpc('emma_
  if(r.error){$('st').textContent=/not allowed/.test(r.error.message)?'This account is not allowed to view the dashboard.':'Could not load data: '+r.error.message;return}
  D=r.data;opts('ch','All channels',D.meta.channels,'ch');opts('ca','All categories',D.meta.categories,'ca');
  $('st').textContent=D.daily.length?'Sales to '+LBY(D.meta.max)+', shipped, assigned and returned lines (cancelled removed)':'No sales for this selection';render()}
-$('lf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error)$('lerr').textContent='Wrong email or password.';else{show(true);load()}};
+$('lf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';var r=await sb.auth.signInWithPassword({email:uid($('em').value),password:$('pw').value});if(r.error)$('lerr').textContent='Wrong user ID or password.';else{show(true);load()}};
 $('out').onclick=async()=>{await sb.auth.signOut();D=null;show(false)};
 SG('per',['30 days','90 days','All'],'p',load);SG('mt',['Average selling price','Units'],'m',()=>D&&render());
 sb.auth.getSession().then(s=>{if(s.data.session){show(true);load()}else show(false)});
